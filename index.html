@@ -1,164 +1,276 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b14">
-<title>Nexora VPN Premium</title>
+<meta name="theme-color" content="#080D1B">
+<title>NEXORA VPN — Premium</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-background:#080b14;color:#f5f7ff;
-min-height:100vh;padding:24px;
-}
-.container{max-width:1050px;margin:auto}
-header{
-display:flex;justify-content:space-between;
-align-items:center;margin-bottom:40px;
-}
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#8b7cff}
-.premium{
-border:1px solid #6655db;color:#b9adff;
-padding:8px 13px;border-radius:20px;font-size:12px;
-}
-h1{font-size:34px;margin-bottom:9px}
-.subtitle{color:#929bb1;margin-bottom:30px}
-.card{
-background:linear-gradient(145deg,#151b2d,#101523);
-border:1px solid #252e45;border-radius:20px;
-padding:25px;margin-bottom:20px;
-}
-.status{display:flex;justify-content:space-between;align-items:center}
-.status-label{color:#9ba6bf;font-size:13px}
-.status-value{font-size:21px;font-weight:700;margin-top:8px}
-.dot{
-width:10px;height:10px;border-radius:50%;
-background:#e5a84c;display:inline-block;margin-right:8px;
-}
-.connect{
-width:100%;margin-top:24px;padding:17px;
-border:0;border-radius:13px;
-background:linear-gradient(100deg,#7564ff,#a15cff);
-color:white;font-size:16px;font-weight:700;
-cursor:pointer;
-}
-.connect:active{opacity:.8}
-.section-title{font-size:19px;margin-bottom:17px}
-select{
-width:100%;padding:16px;border-radius:12px;
-background:#0b1020;color:white;
-border:1px solid #303a55;font-size:15px;
-}
-.grid{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:15px;
-}
-.info{
-background:#11182a;border:1px solid #252e45;
-padding:18px;border-radius:15px;
-}
-.info small{color:#8d9ab4}
-.info p{font-size:17px;font-weight:650;margin-top:8px}
-.note{
-color:#9aa6bd;font-size:12px;line-height:1.6;
-margin-top:20px;
-}
-footer{text-align:center;color:#66718a;font-size:12px;padding:25px}
-@media(max-width:600px){
-body{padding:18px}
-h1{font-size:28px}
-.grid{grid-template-columns:1fr}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080D1B;color:#fff;font-family:Arial,sans-serif}
+header{height:70px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #253149;position:sticky;top:0;background:#0B1221;z-index:5}
+.logo{font-size:21px;font-weight:900;color:#62D6FF}
+.logo span{color:white}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:12px 15px;background:#0D1729;position:sticky;top:70px;z-index:4}
+.menu button{width:auto;white-space:nowrap;margin:0;padding:10px 14px;background:#1A2940;color:#C8D6EA;font-size:13px}
+.menu button.active{background:#238DFF;color:white}
+main{max-width:950px;margin:auto;padding:20px 15px}
+.page{display:none}
+.page.active{display:block}
+.hero{background:linear-gradient(135deg,#153B69,#10182E);border:1px solid #294B73;border-radius:22px;padding:35px 20px;text-align:center}
+.hero h1{font-size:34px;margin:12px 0}
+.hero p{color:#B6C7DF;line-height:1.6}
+.card{background:#111C30;border:1px solid #293B57;border-radius:19px;padding:21px;margin-top:17px}
+h2{margin-top:0}
+p{color:#AABBD1;line-height:1.6}
+button{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(90deg,#238DFF,#62D6FF);color:#071326;font-weight:bold;font-size:15px;cursor:pointer;margin-top:12px}
+button.secondary{background:#253550;color:white}
+.price{font-size:38px;font-weight:900;margin:15px 0}
+.tag{display:inline-block;background:#17423B;color:#76F5C1;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:bold}
+.blue{background:#173A61;color:#80CFFF}
+input,select{width:100%;padding:14px;background:#1B2940;border:1px solid #3B506F;border-radius:10px;color:white;font-size:15px;margin:7px 0 12px}
+label{color:#B9C9DE;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.feature{background:#1A2940;padding:17px;border-radius:13px;color:#D9E7F7}
+.status{color:#6CF0B0;font-weight:bold}
+.small{font-size:12px;color:#8495AE}
+footer{text-align:center;padding:30px 15px;color:#72829B;font-size:12px}
+hr{border:0;border-top:1px solid #30415C;margin:20px 0}
 </style>
 </head>
 <body>
-<div class="container">
+
 <header>
-<div class="logo">NEXORA<span>VPN</span></div>
-<div class="premium">✦ PREMIUM</div>
+ <div class="logo">NEXORA <span>VPN</span></div>
+ <span class="tag blue">PREMIUM</span>
 </header>
 
-<h1>Личный кабинет</h1>
-<p class="subtitle">Добро пожаловать в Nexora VPN</p>
+<nav class="menu">
+ <button class="active" onclick="showPage('home',this)">Главная</button>
+ <button onclick="showPage('account',this)">Кабинет</button>
+ <button onclick="showPage('plans',this)">Тарифы</button>
+ <button onclick="showPage('locations',this)">Локации</button>
+ <button onclick="showPage('auth',this)">Вход</button>
+ <button onclick="showPage('settings',this)">Настройки</button>
+</nav>
 
-<div class="card">
-<div class="status">
-<div>
-<div class="status-label">СТАТУС ПОДКЛЮЧЕНИЯ</div>
-<div class="status-value" id="status">Не подключено</div>
-</div>
-<div><span class="dot" id="dot"></span></div>
-</div>
-<button class="connect" id="connect">Подключить</button>
-<p class="note">Демонстрационный режим. VPN-трафик не передаётся.</p>
-</div>
+<main>
 
-<div class="card">
-<h2 class="section-title">🌍 Выбор локации</h2>
-<select id="location">
-<option>Нидерланды</option>
-<option>Германия</option>
-<option>Франция</option>
-<option>США</option>
-<option>Великобритания</option>
-</select>
-</div>
+<!-- ГЛАВНАЯ -->
+<section id="home" class="page active">
+ <div class="hero">
+  <span class="tag">YOUR DIGITAL FREEDOM</span>
+  <h1>Твой интернет.<br>Твои правила.</h1>
+  <p>NEXORA VPN — будущий международный VPN-сервис с современным интерфейсом.</p>
+  <button onclick="showPage('plans')">Посмотреть тарифы</button>
+ </div>
+ <div class="grid">
+  <div class="feature">🛡️<br><b>Приватность</b><p>Планируемая защита соединения.</p></div>
+  <div class="feature">🌍<br><b>Мир без границ</b><p>Планируемые серверные локации.</p></div>
+  <div class="feature">⚡<br><b>Удобство</b><p>Простой личный кабинет.</p></div>
+ </div>
+</section>
 
-<h2 class="section-title">Информация об аккаунте</h2>
-<div class="grid">
-<div class="info">
-<small>Тариф</small>
-<p>Free Demo</p>
-</div>
-<div class="info">
-<small>Аккаунт</small>
-<p>Демо-режим</p>
-</div>
-<div class="info">
-<small>Выбранная локация</small>
-<p id="selected">Нидерланды</p>
-</div>
-<div class="info">
-<small>Платформа</small>
-<p>Web</p>
-</div>
-</div>
+<!-- ЛИЧНЫЙ КАБИНЕТ -->
+<section id="account" class="page">
+ <h2>Личный кабинет</h2>
+ <div class="card">
+  <span class="tag">DEMO ACCOUNT</span>
+  <h2>Добро пожаловать!</h2>
+  <p>Пользователь: <b id="userName">Demo User</b></p>
+  <p>Тариф: <b id="userPlan">Free Demo</b></p>
+  <p>Статус: <span class="status" id="userStatus">DEMO</span></p>
+  <p>Пробный период: <span id="timer">Не начат</span></p>
+ </div>
+ <div class="card">
+  <h2>Подключение</h2>
+  <p id="connection" class="status">Не подключено</p>
+  <button onclick="connectDemo()">Подключить DEMO</button>
+  <p class="small">Только визуальная демонстрация. VPN-трафик не передаётся.</p>
+ </div>
+ <div class="card">
+  <h2>Твоя локация</h2>
+  <p id="accountLocation">Не выбрана</p>
+  <button class="secondary" onclick="showPage('locations')">Изменить локацию</button>
+ </div>
+</section>
 
-<div class="card" style="margin-top:22px">
-<h2 class="section-title">Настройки</h2>
-<p style="color:#aab4ca;line-height:1.8">
-Безопасность: демонстрационный режим<br>
-Автоподключение: пока недоступно<br>
-Поддержка: скоро появится
-</p>
-</div>
+<!-- ТАРИФЫ -->
+<section id="plans" class="page">
+ <h2>Тарифы Nexora</h2>
+ <div class="card">
+  <span class="tag">FREE TRIAL</span>
+  <div class="price">0 ₽</div>
+  <h3>3 дня бесплатно</h3>
+  <p>Попробуй демонстрационный Premium в течение трёх дней.</p>
+  <ul>
+   <li>Доступ к интерфейсу Premium</li>
+   <li>Выбор демонстрационных локаций</li>
+   <li>Личный кабинет</li>
+  </ul>
+  <button onclick="startTrial()">Начать 3 бесплатных дня</button>
+ </div>
+ <div class="card">
+  <span class="tag blue">NEXORA PREMIUM</span>
+  <div class="price">399 ₽ <span style="font-size:15px">/ месяц</span></div>
+  <p>Планируемая стоимость подписки после запуска настоящего сервиса.</p>
+  <ul>
+   <li>Планируемый доступ к VPN</li>
+   <li>Серверные локации</li>
+   <li>Премиальная поддержка</li>
+  </ul>
+  <button onclick="subscribe()">Оформить Premium</button>
+  <p class="small">Реальная оплата пока не подключена. Деньги не списываются.</p>
+ </div>
+</section>
 
-<footer>© 2026 Nexora VPN. All rights reserved.</footer>
-</div>
+<!-- ЛОКАЦИИ -->
+<section id="locations" class="page">
+ <h2>Выбор локации</h2>
+ <div class="card">
+  <p>Выбери демонстрационную страну:</p>
+  <select id="location">
+   <option>🇳🇱 Нидерланды</option>
+   <option>🇩🇪 Германия</option>
+   <option>🇫🇷 Франция</option>
+   <option>🇺🇸 США</option>
+   <option>🇬🇧 Великобритания</option>
+  </select>
+  <button onclick="saveLocation()">Выбрать локацию</button>
+  <p id="locationResult" class="status"></p>
+ </div>
+</section>
+
+<!-- ВХОД И РЕГИСТРАЦИЯ -->
+<section id="auth" class="page">
+ <h2>Аккаунт Nexora</h2>
+ <div class="card">
+  <span class="tag">DEMO MODE</span>
+  <h3>Войти в аккаунт</h3>
+  <label>Имя пользователя</label>
+  <input id="loginName" placeholder="Например, Nexora User" maxlength="30">
+  <button onclick="demoLogin()">Продолжить в деморежиме</button>
+  <hr>
+  <h3>Регистрация</h3>
+  <p>Создай демонстрационный профиль без настоящего пароля и электронной почты.</p>
+  <label>Имя пользователя</label>
+  <input id="registerName" placeholder="Придумай имя" maxlength="30">
+  <button class="secondary" onclick="demoRegister()">Создать DEMO аккаунт</button>
+  <p class="small">Не вводи настоящие пароли или личные данные. Настоящая авторизация пока не реализована.</p>
+ </div>
+</section>
+
+<!-- НАСТРОЙКИ -->
+<section id="settings" class="page">
+ <h2>Настройки</h2>
+ <div class="card">
+  <h3>Профиль</h3>
+  <p>Имя: <span id="settingsName">Demo User</span></p>
+  <button class="secondary" onclick="showPage('auth')">Изменить DEMO-профиль</button>
+ </div>
+ <div class="card">
+  <h3>Информация</h3>
+  <p>Версия: Nexora Web 2.0</p>
+  <p>Платформа: Web</p>
+  <p>Режим: Demo</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ NEXORA VPN © 2026<br><br>
+ Демонстрационный прототип.<br>
+ VPN-серверы, настоящая авторизация и платежи не подключены.
+</footer>
 
 <script>
-const connect=document.getElementById("connect");
-const status=document.getElementById("status");
-const dot=document.getElementById("dot");
-const locationSelect=document.getElementById("location");
-const selected=document.getElementById("selected");
+const DAY=86400000;
 
-let active=false;
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo(0,0);
+}
 
-connect.addEventListener("click",()=>{
-active=!active;
-status.textContent=active?"DEMO ACTIVE":"Не подключено";
-dot.style.background=active?"#40d99b":"#e5a84c";
-connect.textContent=active?"Отключить":"Подключить";
-});
+function startTrial(){
+ localStorage.setItem('nexoraTrialStart',Date.now().toString());
+ document.getElementById('userPlan').textContent='Free Trial Demo';
+ updateTimer();
+ alert('Демо-пробный период начат!');
+ showPage('account');
+}
 
-locationSelect.addEventListener("change",()=>{
-selected.textContent=locationSelect.value;
-});
+function updateTimer(){
+ const start=Number(localStorage.getItem('nexoraTrialStart'));
+ const el=document.getElementById('timer');
+ if(!start){el.textContent='Не начат';return;}
+ const left=3*DAY-(Date.now()-start);
+ if(left<=0){el.textContent='Демо-период завершён';return;}
+ const d=Math.floor(left/DAY);
+ const h=Math.floor(left%DAY/3600000);
+ const m=Math.floor(left%3600000/60000);
+ el.textContent=d+' дн. '+h+' ч. '+m+' мин.';
+}
+
+function subscribe(){
+ alert('Спасибо за интерес к Nexora Premium! Настоящая оплата пока не подключена. Никаких списаний нет.');
+}
+
+function saveLocation(){
+ const value=document.getElementById('location').value;
+ localStorage.setItem('nexoraLocation',value);
+ document.getElementById('locationResult').textContent='Выбрано: '+value+' (DEMO)';
+ document.getElementById('accountLocation').textContent=value;
+}
+
+function connectDemo(){
+ document.getElementById('connection').textContent='DEMO ACTIVE';
+}
+
+function demoLogin(){
+ const name=document.getElementById('loginName').value.trim();
+ if(!name){alert('Введи имя пользователя.');return;}
+ setDemoName(name);
+ alert('Демонстрационный вход выполнен!');
+ showPage('account');
+}
+
+function demoRegister(){
+ const name=document.getElementById('registerName').value.trim();
+ if(!name){alert('Введи имя пользователя.');return;}
+ setDemoName(name);
+ alert('Демонстрационный профиль создан!');
+ showPage('account');
+}
+
+function setDemoName(name){
+ const safe=name.slice(0,30);
+ document.getElementById('userName').textContent=safe;
+ document.getElementById('settingsName').textContent=safe;
+ localStorage.setItem('nexoraDemoName',safe);
+}
+
+function loadProfile(){
+ const name=localStorage.getItem('nexoraDemoName');
+ if(name){
+  document.getElementById('userName').textContent=name;
+  document.getElementById('settingsName').textContent=name;
+ }
+ const loc=localStorage.getItem('nexoraLocation');
+ if(loc){
+  document.getElementById('accountLocation').textContent=loc;
+  document.getElementById('locationResult').textContent='Выбрано: '+loc+' (DEMO)';
+  document.getElementById('location').value=loc;
+ }
+}
+
+loadProfile();
+updateTimer();
+setInterval(updateTimer,60000);
 </script>
 </body>
 </html>
-
-

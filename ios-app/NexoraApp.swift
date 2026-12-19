@@ -4,7 +4,7 @@ import SwiftUI
 struct NexoraApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
         }
     }
 }

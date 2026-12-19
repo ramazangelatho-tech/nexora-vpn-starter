@@ -21,4 +21,3 @@ struct MainTabView: View {
         .tint(.cyan)
         .preferredColorScheme(.dark)
     }
-}

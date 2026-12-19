@@ -28,6 +28,82 @@
 }
 *{box-sizing:border-box}
 body{
+  <div id="nexora-splash">
+  <div class="splash-content">
+    <img src="./icon-512.png" alt="Nexora">
+    <h1>NEXORA</h1>
+    <p>YOUR DIGITAL FREEDOM</p>
+    <div class="splash-loader"></div>
+  </div>
+</div>
+
+<style>
+#nexora-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #070B16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: splashFade 0.8s ease 2.2s forwards;
+}
+
+.splash-content {
+  text-align: center;
+  animation: splashAppear 1s ease;
+}
+
+.splash-content img {
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+}
+
+.splash-content h1 {
+  color: #eaf5ff;
+  letter-spacing: 7px;
+  font-size: 30px;
+}
+
+.splash-content p {
+  color: #55baff;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.splash-loader {
+  width: 90px;
+  height: 3px;
+  background: #17314c;
+  margin: 28px auto;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.splash-loader::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #55baff;
+  animation: loading 1.2s infinite ease-in-out;
+}
+
+@keyframes loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@keyframes splashAppear {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splashFade {
+  to { opacity: 0; visibility: hidden; }
+}
+</style>
   margin:0;
   background:radial-gradient(circle at 50% -20%,#19345d 0,transparent 42%),var(--bg);
   color:var(--text);

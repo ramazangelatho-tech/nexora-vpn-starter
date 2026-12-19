@@ -4,198 +4,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<title>Nexora VPN — Your Digital Freedom</title>
+<meta name="theme-color" content="#070b16">
+<title>NEXORA VPN — Digital Freedom</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
---bg:#080d1b;
---panel:#101a30;
---blue:#3478ff;
---cyan:#25d9ff;
---text:#f4f7ff;
---muted:#91a0ba;
+--bg:#070b16;
+--panel:#101a2d;
+--blue:#347cff;
+--cyan:#31dcff;
+--muted:#91a2bd;
+--white:#f4f8ff;
 }
 body{
-font-family:Arial,sans-serif;
 background:var(--bg);
-color:var(--text);
+color:var(--white);
+font-family:Arial,sans-serif;
 min-height:100vh;
 overflow-x:hidden;
 }
-button{cursor:pointer;font:inherit}
+button{font-family:inherit;cursor:pointer}
 header{
-height:75px;
+height:76px;
+padding:0 6%;
 display:flex;
 align-items:center;
 justify-content:space-between;
-padding:0 7%;
 border-bottom:1px solid #ffffff12;
+background:#070b16ed;
+backdrop-filter:blur(20px);
 position:sticky;
 top:0;
-background:#080d1bf0;
-backdrop-filter:blur(15px);
-z-index:10;
+z-index:20;
 }
-.logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:1px;
-color:white;
-}
-.logo span{color:var(--cyan);animation:glow 2s infinite alternate}
-nav{display:flex;gap:22px;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:20px}
 nav button{
-background:none;border:0;color:var(--muted);
-font-size:14px;
+border:0;background:none;color:var(--muted);
+font-size:14px;transition:.2s
 }
 nav button:hover{color:white}
 .btn{
-border:0;
-border-radius:12px;
 padding:13px 22px;
-background:linear-gradient(110deg,var(--blue),#15b9f5);
-color:white;
-font-weight:bold;
+border:0;border-radius:12px;
+color:white;font-weight:bold;
+background:linear-gradient(110deg,#2868ff,#1bbce9);
+box-shadow:0 5px 25px #347cff25;
 transition:.25s;
 }
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #3478ff55}
-.btn.secondary{
-background:#172440;
-border:1px solid #ffffff20;
-}
-.page{display:none;min-height:80vh;padding:65px 7%}
-.page.active{display:block;animation:fade .5s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #347cff66}
+.secondary{background:#17243c;border:1px solid #ffffff18;box-shadow:none}
+.page{display:none;min-height:78vh;padding:65px 7%}
+.page.active{display:block;animation:appear .5s ease}
 .hero{
-display:grid;
-grid-template-columns:1.2fr 1fr;
-align-items:center;
-gap:50px;
-min-height:65vh;
+display:grid;grid-template-columns:1.2fr 1fr;
+align-items:center;gap:45px;min-height:65vh
 }
-h1{
-font-size:clamp(42px,6vw,75px);
-line-height:1.05;
-margin:20px 0;
+.eyebrow{
+color:var(--cyan);font-size:12px;
+font-weight:bold;letter-spacing:3px
 }
-h1 span{
-background:linear-gradient(90deg,#3985ff,#28dcff);
--webkit-background-clip:text;
-color:transparent;
+h1{font-size:clamp(43px,6vw,76px);line-height:1.07;margin:22px 0}
+.gradient{
+background:linear-gradient(90deg,#448aff,#31dcff);
+-webkit-background-clip:text;background-clip:text;color:transparent
 }
 p{color:var(--muted);line-height:1.7}
-.hero p{max-width:520px;font-size:17px}
-.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
-.hero-art{
-height:350px;
-display:grid;
-place-items:center;
-position:relative;
+.hero p{font-size:17px;max-width:510px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.visual{
+height:370px;display:grid;place-items:center;position:relative
 }
-.orb{
-width:230px;height:230px;
-border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#57e5ff,#2868ff 40%,#101a40 75%);
-box-shadow:0 0 90px #287aff66;
-animation:float 4s ease-in-out infinite;
+.glow{
+width:230px;height:230px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#74efff,#2876ff 45%,#102047 78%);
+box-shadow:0 0 90px #278aff66;
+animation:float 4s ease-in-out infinite
 }
 .ring{
-position:absolute;
-width:310px;height:310px;
-border:1px solid #3c8dff66;
-border-radius:50%;
-animation:spin 15s linear infinite;
+position:absolute;width:310px;height:310px;
+border:1px solid #318cff55;border-radius:50%;
+animation:rotate 18s linear infinite
 }
-.ring:after{
-content:"";position:absolute;
-width:13px;height:13px;
-border-radius:50%;
-background:var(--cyan);
-top:40px;left:40px;
-box-shadow:0 0 20px var(--cyan);
+.ring:before{
+content:"";position:absolute;top:38px;left:40px;
+width:12px;height:12px;border-radius:50%;
+background:var(--cyan);box-shadow:0 0 25px var(--cyan)
 }
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:36px;margin-bottom:12px}
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:15px;margin-top:35px;max-width:560px
+}
+.stat{
+background:#111c31;border:1px solid #ffffff10;
+padding:17px;border-radius:15px;text-align:center
+}
+.stat strong{display:block;color:var(--cyan);font-size:21px}
+.stat small{color:var(--muted)}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:36px;margin-bottom:10px}
 .cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:20px;
-max-width:1050px;
-margin:auto;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;max-width:1100px;margin:auto
 }
 .card{
-background:linear-gradient(145deg,#14223d,#0d162a);
+background:linear-gradient(145deg,#14223b,#0d1628);
 border:1px solid #ffffff12;
-border-radius:20px;
-padding:28px;
-transition:.3s;
+border-radius:20px;padding:27px;
+transition:.3s
 }
-.card:hover{transform:translateY(-7px);border-color:#3478ff88}
+.card:hover{transform:translateY(-6px);border-color:#347cff88}
 .card h3{font-size:22px;margin-bottom:12px}
-.price{font-size:35px;font-weight:bold;margin:20px 0}
-.card ul{list-style:none;color:var(--muted);line-height:2.2;margin:20px 0}
+.price{font-size:36px;font-weight:bold;margin:20px 0}
+.card ul{list-style:none;color:var(--muted);line-height:2.3;margin:20px 0}
 .card .btn{width:100%}
-.feature{
-margin:12px 0;
-color:var(--muted);
-}
+.feature{color:var(--muted);margin:13px 0}
 .feature:before{content:"✓ ";color:var(--cyan)}
 .form-box{
-max-width:430px;
-margin:20px auto;
-background:var(--panel);
-border:1px solid #ffffff15;
-padding:30px;
-border-radius:20px;
+max-width:430px;margin:20px auto;
+background:linear-gradient(145deg,#14223b,#0d1628);
+border:1px solid #ffffff15;border-radius:22px;padding:30px
 }
-.form-box h2{text-align:center;margin-bottom:25px}
+.form-box h2{text-align:center;margin-bottom:24px}
 .form-box input{
-width:100%;
-padding:15px;
-margin:9px 0;
-border-radius:10px;
-border:1px solid #ffffff20;
-background:#080f20;
-color:white;
-outline:none;
+width:100%;padding:15px;margin:9px 0;
+border-radius:11px;border:1px solid #ffffff20;
+background:#080f20;color:white;outline:none
 }
 .form-box input:focus{border-color:var(--blue)}
-.form-box .btn{width:100%;margin-top:12px}
+.form-box .btn{width:100%;margin-top:13px}
 .form-box p{text-align:center;margin-top:17px;font-size:13px}
 .form-box a{color:var(--cyan);cursor:pointer}
-.status{
-padding:22px;
-background:#142440;
-border-radius:15px;
-margin:20px 0;
+.status-box{
+background:#142440;border:1px solid #ffffff12;
+border-radius:17px;padding:22px;margin:20px 0
 }
-.status strong{color:var(--cyan)}
+.status-box strong{color:var(--cyan)}
+.status-dot{
+display:inline-block;width:9px;height:9px;
+border-radius:50%;background:#73839b;margin-right:8px
+}
+.status-dot.on{background:#35e6a1;box-shadow:0 0 13px #35e6a1}
 footer{
-padding:30px 7%;
-border-top:1px solid #ffffff12;
-text-align:center;
-color:var(--muted);
-font-size:13px;
+padding:30px 7%;text-align:center;
+border-top:1px solid #ffffff12;color:var(--muted);font-size:13px
 }
-.mobile-menu{display:none}
-@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@keyframes float{50%{transform:translateY(-18px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes glow{to{text-shadow:0 0 18px #25d9ff}}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{50%{transform:translateY(-17px)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
 @media(max-width:700px){
-header{padding:0 5%}
-nav{gap:9px}
+header{padding:0 4%}
+.logo{font-size:20px}
+nav{gap:10px}
 nav button{font-size:11px}
-nav button:nth-child(4),nav button:nth-child(5){display:none}
+nav button:nth-child(4){display:none}
 .page{padding:45px 5%}
-.hero{grid-template-columns:1fr;text-align:center;gap:15px}
+.hero{grid-template-columns:1fr;text-align:center;gap:5px}
 .hero p{margin:auto}
 .actions{justify-content:center}
-.hero-art{height:260px}
-.orb{width:170px;height:170px}
+.visual{height:270px}
+.glow{width:175px;height:175px}
 .ring{width:240px;height:240px}
-h1{font-size:45px}
+h1{font-size:46px}
+.stats{margin:30px auto 0}
+.section-title h2{font-size:29px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
@@ -204,15 +178,14 @@ h1{font-size:45px}
 </head>
 
 <body>
-
 <header>
-<div class="logo">NEXORA<span> VPN</span></div>
+<div class="logo">NEXORA <span>VPN</span></div>
 <nav>
 <button onclick="showPage('home')">Главная</button>
 <button onclick="showPage('plans')">Тарифы</button>
 <button onclick="showPage('locations')">Локации</button>
 <button onclick="showPage('login')">Войти</button>
-<button onclick="showPage('register')" class="btn">Начать</button>
+<button class="btn" onclick="showPage('register')">Начать</button>
 </nav>
 </header>
 
@@ -221,17 +194,22 @@ h1{font-size:45px}
 <section id="home" class="page active">
 <div class="hero">
 <div>
-<p style="color:#25d9ff;font-weight:bold">YOUR DIGITAL FREEDOM</p>
-<h1>Твой интернет.<br><span>Твои правила.</span></h1>
-<p>Nexora VPN — концепция современного цифрового пространства с минималистичным дизайном и удобным интерфейсом.</p>
+<div class="eyebrow">YOUR DIGITAL FREEDOM</div>
+<h1>Твой интернет.<br><span class="gradient">Твои правила.</span></h1>
+<p>Nexora VPN — современная концепция цифровой свободы. Минималистичный дизайн, удобный интерфейс и твой цифровой мир.</p>
 <div class="actions">
 <button class="btn" onclick="showPage('register')">Начать бесплатно</button>
-<button class="btn secondary" onclick="showPage('plans')">Наши тарифы</button>
+<button class="btn secondary" onclick="showPage('plans')">Узнать тарифы</button>
+</div>
+<div class="stats">
+<div class="stat"><strong>24/7</strong><small>Доступность интерфейса</small></div>
+<div class="stat"><strong>6+</strong><small>Демо-локаций</small></div>
+<div class="stat"><strong>PRO</strong><small>Премиум-дизайн</small></div>
 </div>
 </div>
-<div class="hero-art">
+<div class="visual">
 <div class="ring"></div>
-<div class="orb"></div>
+<div class="glow"></div>
 </div>
 </div>
 </section>
@@ -239,21 +217,21 @@ h1{font-size:45px}
 <section id="plans" class="page">
 <div class="section-title">
 <h2>Выбери свой тариф</h2>
-<p>Простые и понятные условия</p>
+<p>Простые и понятные условия Nexora</p>
 </div>
 <div class="cards">
 <div class="card">
 <h3>Free Trial</h3>
-<p>Попробуй концепцию Nexora</p>
+<p>Для знакомства с Nexora</p>
 <div class="price">0 ₽</div>
 <div class="feature">Первые 3 дня бесплатно</div>
-<div class="feature">Демонстрационный интерфейс</div>
+<div class="feature">Демо-интерфейс</div>
 <div class="feature">Без привязки карты</div>
 <button class="btn" onclick="showPage('register')">Попробовать</button>
 </div>
 <div class="card">
 <h3>Premium</h3>
-<p>Концепция расширенного доступа</p>
+<p>Расширенный план</p>
 <div class="price">399 ₽<small style="font-size:14px"> / месяц</small></div>
 <div class="feature">Расширенный интерфейс</div>
 <div class="feature">Дополнительные локации</div>
@@ -261,20 +239,20 @@ h1{font-size:45px}
 <button class="btn" onclick="showPage('register')">Выбрать</button>
 </div>
 </div>
-<p style="text-align:center;margin-top:25px;font-size:13px">Демонстрационные тарифы. Оплата и VPN-подключение пока не реализованы.</p>
+<p style="text-align:center;margin-top:25px;font-size:13px">Тарифы демонстрационные. Оплата и VPN-сервис пока не подключены.</p>
 </section>
 
 <section id="locations" class="page">
 <div class="section-title">
-<h2>Локации Nexora</h2>
-<p>Демонстрационный список регионов</p>
+<h2>Локации</h2>
+<p>Выбери демонстрационный регион</p>
 </div>
 <div class="cards">
 <div class="card"><h3>🇳🇱 Netherlands</h3><p>Amsterdam · Demo</p></div>
 <div class="card"><h3>🇩🇪 Germany</h3><p>Frankfurt · Demo</p></div>
 <div class="card"><h3>🇫🇷 France</h3><p>Paris · Demo</p></div>
 <div class="card"><h3>🇺🇸 USA</h3><p>New York · Demo</p></div>
-<div class="card"><h3>🇬🇧 UK</h3><p>London · Demo</p></div>
+<div class="card"><h3>🇬🇧 United Kingdom</h3><p>London · Demo</p></div>
 <div class="card"><h3>🇯🇵 Japan</h3><p>Tokyo · Demo</p></div>
 </div>
 </section>
@@ -287,16 +265,15 @@ h1{font-size:45px}
 <input id="regPassword" type="password" placeholder="Пароль">
 <button class="btn" onclick="register()">Зарегистрироваться</button>
 <p>Уже есть аккаунт? <a onclick="showPage('login')">Войти</a></p>
-<p>Демо-профиль хранится только в этом браузере. Не используй настоящие пароли или личные данные.</p>
+<p>Это демонстрационный профиль. Не вводи настоящие пароли или личные данные.</p>
 </div>
 </section>
 
 <section id="login" class="page">
 <div class="form-box">
-<h2>Вход в Nexora</h2>
+<h2>Добро пожаловать</h2>
 <input id="loginEmail" type="email" placeholder="Электронная почта">
-<input id="loginPassword" type="password" placeholder="Пароль">
-<button class="btn" onclick="login()">Войти</button>
+<button class="btn" onclick="login()">Войти в Nexora</button>
 <p>Нет аккаунта? <a onclick="showPage('register')">Создать</a></p>
 </div>
 </section>
@@ -304,7 +281,7 @@ h1{font-size:45px}
 <section id="account" class="page">
 <div class="section-title">
 <h2>Личный кабинет</h2>
-<p>Добро пожаловать в Nexora</p>
+<p>Твоё пространство Nexora</p>
 </div>
 <div class="cards">
 <div class="card">
@@ -312,14 +289,18 @@ h1{font-size:45px}
 <p id="profileEmail">Демо-пользователь</p>
 </div>
 <div class="card">
-<h3>Статус подключения</h3>
-<div class="status">Статус: <strong id="vpnStatus">Не подключено</strong></div>
+<h3>Подключение</h3>
+<div class="status-box">
+<span class="status-dot" id="statusDot"></span>
+<strong id="vpnStatus">Не подключено</strong>
+</div>
 <button class="btn" onclick="toggleVPN()">Демо-подключение</button>
 </div>
 <div class="card">
 <h3>Подписка</h3>
-<p>Демонстрационный тариф</p>
+<p>Текущий план</p>
 <div class="price">Free</div>
+<p>Демонстрационный режим</p>
 </div>
 </div>
 <div style="text-align:center;margin-top:25px">
@@ -331,18 +312,18 @@ h1{font-size:45px}
 <section id="settings" class="page">
 <div class="form-box">
 <h2>Настройки</h2>
-<p>Настройки демонстрационного интерфейса Nexora.</p>
-<div class="status">Версия интерфейса: <strong>5.1</strong></div>
-<button class="btn secondary" onclick="showPage('account')">Назад в кабинет</button>
+<div class="status-box">Версия интерфейса: <strong>6.0 Dark Premium</strong></div>
+<p>Спасибо, что используешь Nexora.</p>
+<button class="btn secondary" style="width:100%;margin-top:20px" onclick="showPage('account')">Назад в кабинет</button>
 </div>
 </section>
 
 </main>
 
 <footer>
-NEXORA VPN © 2026 · Digital Freedom
+NEXORA VPN © 2026
 <br><br>
-Демонстрационный проект. Не предоставляет реальную VPN-защиту или сетевое подключение.
+Демонстрационный проект. Реальное VPN-подключение, серверы, авторизация и платежи пока не реализованы.
 </footer>
 
 <script>
@@ -356,14 +337,12 @@ window.scrollTo({top:0,behavior:'smooth'});
 function register(){
 const name=document.getElementById('regName').value.trim();
 const email=document.getElementById('regEmail').value.trim();
-const password=document.getElementById('regPassword').value;
-
-if(!name||!email||!password){
-alert('Заполни все поля');
+if(!name||!email){
+alert('Заполни имя и электронную почту');
 return;
 }
 try{
-localStorage.setItem('nexoraDemo',JSON.stringify({name,email}));
+localStorage.setItem('nexoraDemo',JSON.stringify({name:name,email:email}));
 }catch(e){
 alert('Хранилище браузера недоступно');
 return;
@@ -393,11 +372,13 @@ function toggleVPN(){
 connected=!connected;
 document.getElementById('vpnStatus').textContent=
 connected?'DEMO ACTIVE':'Не подключено';
+document.getElementById('statusDot').classList.toggle('on',connected);
 }
 </script>
 
 </body>
 </html>
+
 
 
 

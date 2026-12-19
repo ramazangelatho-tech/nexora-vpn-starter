@@ -202,7 +202,30 @@ footer a{color:var(--cyan)}
   .orb{width:160px;height:160px}
   h1{letter-spacing:-2px}
 }
-</style>
+/* Nexora 1.1 — Connect Animation */
+.connect-btn {
+  transition: all .35s ease;
+  box-shadow: 0 0 18px rgba(57,136,255,.25);
+}
+
+.connect-btn:active {
+  transform: scale(.96);
+}
+
+.connecting {
+  animation: nexoraPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes nexoraPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(57,136,255,.2);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(66,217,255,.8);
+    opacity: .7;
+  }
+}</style>
 </head>
 
 <body>

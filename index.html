@@ -225,10 +225,48 @@ footer a{color:var(--cyan)}
     box-shadow: 0 0 30px rgba(66,217,255,.8);
     opacity: .7;
   }
+}#nexoraSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #070B16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.splash-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 25px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#3988ff,#42d9ff);
+  color: white;
+  font-size: 55px;
+  font-weight: 900;
+  box-shadow: 0 0 45px rgba(57,136,255,.5);
+}
+
+#nexoraSplash h1 {
+  margin: 22px 0 5px;
+  letter-spacing: 6px;
+}
+
+#nexoraSplash p {
+  color: #7c9bc9;
+  font-size: 10px;
+  letter-spacing: 2px;
 }</style>
 </head>
 
-<body>
+<body><div id="nexoraSplash">
+  <div class="splash-logo">N</div>
+  <h1>NEXORA</h1>
+  <p>SECURE CONNECTION EXPERIENCE</p>
+</div>
 <header>
   <div class="logo">NEXORA<span> VPN</span> <small class="version">10.0</small></div>
   <nav>
